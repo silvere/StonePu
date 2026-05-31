@@ -1,7 +1,7 @@
 ---
 name: 绿幽灵水晶
 slug: green-phantom
-aliases: [Green Phantom Quartz, 异象水晶, 鬼佬财神]
+aliases: [Green Phantom Quartz, 异象水晶, 鬼佬财神, 幽灵水晶, 绿幽灵]
 category: quartz
 subcategory: 水晶·包裹体
 composition: SiO₂（含绿泥石/阳起石包裹体）

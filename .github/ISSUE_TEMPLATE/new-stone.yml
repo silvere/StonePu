@@ -1,0 +1,103 @@
+name: 新增石头品种
+description: 提交一个新石头品种到知识库
+title: "[新石头] "
+labels: ["new-stone"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 中文名
+      description: 例如：钻石、和田玉、灵璧石
+      placeholder: 南红玛瑙
+    validations:
+      required: true
+
+  - type: input
+    id: aliases
+    attributes:
+      label: 别称 / 英文名
+      description: 用逗号分隔，例如 "Nephrite, 软玉"
+      placeholder: 南红、Nanhong Agate
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - gem (宝石玉石)
+        - quartz (水晶石英)
+        - ornamental (传统赏石)
+        - mineral (矿物晶体)
+        - fossil (化石)
+        - special (陨石/印章/其他)
+    validations:
+      required: true
+
+  - type: input
+    id: composition
+    attributes:
+      label: 成分
+      placeholder: SiO₂ + Fe₂O₃
+
+  - type: input
+    id: hardness
+    attributes:
+      label: 莫氏硬度
+      placeholder: "7"
+    validations:
+      required: true
+
+  - type: textarea
+    id: origin
+    attributes:
+      label: 主要产地
+      description: 每行一个，可加说明
+      placeholder: |
+        四川凉山美姑县 — 主产区，老南红料源头
+        云南保山 — 火山红料
+    validations:
+      required: true
+
+  - type: textarea
+    id: appearance
+    attributes:
+      label: 外观特征
+
+  - type: textarea
+    id: identification
+    attributes:
+      label: 品鉴 / 鉴别要点
+
+  - type: textarea
+    id: price
+    attributes:
+      label: 市场参考价（2025）
+      description: 注明价格区间、置信度（权威/商家科普/市场混乱）、数据来源
+
+  - type: dropdown
+    id: play_score
+    attributes:
+      label: 盘玩适配度
+      options:
+        - "5 (最适合手盘)"
+        - "4 (适合佩戴盘玩)"
+        - "3 (可盘但需小心)"
+        - "2 (不推荐盘玩)"
+        - "1 (镶嵌/陈列为主)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: play_notes
+    attributes:
+      label: 盘玩养护要点
+
+  - type: textarea
+    id: culture
+    attributes:
+      label: 文化背景
+
+  - type: textarea
+    id: other
+    attributes:
+      label: 其他信息（待补充）

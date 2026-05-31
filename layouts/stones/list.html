@@ -3,7 +3,7 @@
   <input id="search" class="search" type="search" placeholder="搜索：石头名 / 别称 / 产地 / 子类…" autocomplete="off">
   <div id="filters" class="filters">
     <button class="filt active" data-f="all">全部</button>
-    {{ range $key, $cat := site.Data.categories }}
+    {{ range $key, $cat := hugo.Data.categories }}
     <button class="filt" data-f="{{ $key }}">{{ $cat.name }}</button>
     {{ end }}
     <button class="filt" data-f="play5">高盘玩适配</button>

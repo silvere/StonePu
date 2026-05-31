@@ -1,6 +1,6 @@
 {{/* 接收单个 stone page，渲染为列表卡片 */}}
 {{ $cat := .Params.category | default "gem" }}
-{{ $catName := (index site.Data.categories $cat).name | default $cat }}
+{{ $catName := (index hugo.Data.categories $cat).name | default $cat }}
 {{ $img := "/images/stones/_default.svg" }}
 {{ with .Params.images }}
   {{ $first := index . 0 }}
