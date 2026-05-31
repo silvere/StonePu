@@ -31,7 +31,7 @@ play_score: 5
 play_notes: "和田玉是最适合手盘的玉料之一。日久油润度提升，包浆温润；忌长期接触化学品、汗液频擦；睡前盘 10 分钟最佳。"
 culture: 中国"五德玉"之首，《周礼》"六瑞"以玉为主；新疆和田玉自西汉张骞通西域起即为皇家贡品；玉文化是中华文化核心符号之一。
 images:
-  - { src: _default.svg, credit: placeholder, type: placeholder }
+  - { src: hetian-jade-01.jpg, credit: raw-html, type: real }
 related: [jadeite, xiu-jade, dushan-jade, lantian-jade]
 updated: 2026-05-31
 status: full
@@ -61,3 +61,14 @@ status: full
 - 忌接触化学品（香水、洗手液、化妆品）
 - 忌高温骤冷（蒸桑拿、冰水）
 - 忌长期不戴（玉怕"放"，越戴越漂亮）
+
+
+<!-- raw-html-import -->
+## raw-HTML 卡片资料（自动导入）
+
+- **产地** 新疆和田（籽料最贵）、青海、俄罗斯、韩国
+- **外观** 白玉（羊脂白最珍）、青玉、碧玉、墨玉、黄玉、糖玉；籽料带皮色毛孔
+- **品鉴** 玉质为王（细腻、油润、老熟）。籽料看皮、毛孔、形、沁色。防滚料染皮。
+- **价格** 顶级羊脂籽料 2 万–3 万元/克；2025 高端坚挺、青海俄韩料下行。
+- **把玩** 最经典手盘玉种，越盘越润。
+

@@ -32,7 +32,7 @@ culture: |
   象征**正财**（来自工作和事业的财富，区别于偏财）；
   与黄水晶（招偏财）形成互补，是水晶圈最经典的"事业财富"代表。
 images:
-  - { src: _default.svg, credit: placeholder, type: placeholder }
+  - { src: green-phantom-01.jpg, credit: raw-html, type: real }
 related: [white-quartz, yellow-quartz, rabbit-hair-quartz, rutilated-quartz]
 updated: 2026-05-31
 status: full
@@ -60,3 +60,14 @@ status: full
 1. **底色清才是高品**：很多商家用底色发灰发黄的料子冒充"老巴西"，先看底色再看包体。
 2. **手镯不要追求"全聚宝盆"**：每一颗都是聚宝盆几乎不可能，单颗聚宝盆吊坠 + 普通满天星手链是性价比最高组合。
 3. **认准巴西料**：海南料/四川料价格只有巴西料 1/3 左右；电商低价"绿幽灵"基本是国产料。
+
+
+<!-- raw-html-import -->
+## raw-HTML 卡片资料（自动导入）
+
+- **产地** 巴西
+- **外观** 白水晶内含绿泥石等绿色包体，呈山形、聚宝盆、千层等异象
+- **品鉴** 幽灵水晶中最具价值者，「鬼佬财神」主正财。看异象形态、聚宝盆、通透度。
+- **价格** 聚宝盆、金字塔异象精品较高。
+- **把玩** 珠串可盘。
+

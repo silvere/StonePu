@@ -17,6 +17,19 @@ price_2025:
   source: raw/石头.md (待人工核对)
 status: stub
 updated: 2026-05-31
+images:
+  - { src: zhan-guo-hong-ma-nao-01.jpg, credit: raw-html, type: real }
 ---
 
 > 此石头资料正在整理中。如有补充欢迎 [GitHub PR](https://github.com/silvere/StonePu/pulls)。
+
+
+<!-- raw-html-import -->
+## raw-HTML 卡片资料（自动导入）
+
+- **产地** 辽宁北票、河北宣化
+- **外观** 红黄为主，平直缟纹、缠丝、动丝、草花
+- **品鉴** 「黄为尊红为贵」，红黄缟交织、过渡分明者珍。北票料价高于宣化。
+- **价格** 大红克价约千元，朱红 2500–4000 元，深红更高。
+- **把玩** 珠串手把件为主。
+

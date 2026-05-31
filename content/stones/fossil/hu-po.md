@@ -1,7 +1,7 @@
 ---
 name: 琥珀/虫珀
 slug: hu-po
-aliases: [Amber]
+aliases: [Amber, 虫珀]
 category: fossil
 origin:
   - { name: 波罗的海, note: 海珀 }
@@ -18,6 +18,8 @@ price_2025:
   confidence: medium
   source: raw/石头.md (待人工核对)
 status: stub
+images:
+  - { src: hu-po-01.jpg, credit: raw-html, type: real }
 updated: 2026-05-31
 ---
 
@@ -26,3 +28,13 @@ updated: 2026-05-31
 以下为 raw/石头.md 中尚未结构化的原始资料，待人工整理为正文：
 
 > - **品种**：金珀、血珀（缅甸独有优质）、蓝珀（多米尼加国宝）、棕珀、茶珀、变色龙、根珀、花珀、蜜蜡、虫珀（含昆虫）
+
+
+<!-- raw-html-import -->
+## raw-HTML 卡片资料（自动导入）
+
+- **产地** 缅甸（约 1 亿年最古老）、波罗的海、多米尼加
+- **外观** 透明琥珀体内包裹昆虫、植物等远古生物
+- **品鉴** 既具观赏收藏价值又有科研价值，价高于血珀。看虫体完整度、稀有度、清晰度。
+- **价格** 缅甸蝎子虫珀曾从 300 元涨至 6 万；稀有蜥蜴/蜻蜓虫珀数万元。
+- **把玩** 宜近赏佩戴，硬度低需护。

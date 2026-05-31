@@ -1,0 +1,112 @@
+{{ define "main" }}
+{{ $stones := where site.RegularPages "Section" "stones" }}
+{{ $regions := dict
+  "新疆" (slice)
+  "云南" (slice)
+  "四川" (slice)
+  "安徽" (slice)
+  "辽宁" (slice)
+  "内蒙古" (slice)
+  "海南" (slice)
+  "浙江/福建" (slice)
+  "其他中国" (slice)
+  "缅甸" (slice)
+  "巴西" (slice)
+  "斯里兰卡" (slice)
+  "非洲" (slice)
+  "其他海外" (slice)
+}}
+
+{{ range $stones }}
+  {{ $stone := . }}
+  {{ $matched := false }}
+  {{ with .Params.origin }}
+    {{ range . }}
+      {{ $oname := .name }}
+      {{ if or (in $oname "新疆") (in $oname "和田") }}
+        {{ $regions = merge $regions (dict "新疆" (append $stone (index $regions "新疆"))) }}
+        {{ $matched = true }}
+      {{ else if or (in $oname "云南") (in $oname "保山") }}
+        {{ $regions = merge $regions (dict "云南" (append $stone (index $regions "云南"))) }}
+        {{ $matched = true }}
+      {{ else if or (in $oname "四川") (in $oname "凉山") (in $oname "盐源") }}
+        {{ $regions = merge $regions (dict "四川" (append $stone (index $regions "四川"))) }}
+        {{ $matched = true }}
+      {{ else if or (in $oname "安徽") (in $oname "灵璧") (in $oname "宿州") }}
+        {{ $regions = merge $regions (dict "安徽" (append $stone (index $regions "安徽"))) }}
+        {{ $matched = true }}
+      {{ else if or (in $oname "辽宁") (in $oname "北票") (in $oname "抚顺") (in $oname "锦州") }}
+        {{ $regions = merge $regions (dict "辽宁" (append $stone (index $regions "辽宁"))) }}
+        {{ $matched = true }}
+      {{ else if or (in $oname "内蒙") (in $oname "阿拉善") (in $oname "戈壁") }}
+        {{ $regions = merge $regions (dict "内蒙古" (append $stone (index $regions "内蒙古"))) }}
+        {{ $matched = true }}
+      {{ else if in $oname "海南" }}
+        {{ $regions = merge $regions (dict "海南" (append $stone (index $regions "海南"))) }}
+        {{ $matched = true }}
+      {{ else if or (in $oname "浙江") (in $oname "福建") (in $oname "寿山") (in $oname "青田") }}
+        {{ $regions = merge $regions (dict "浙江/福建" (append $stone (index $regions "浙江/福建"))) }}
+        {{ $matched = true }}
+      {{ else if in $oname "缅甸" }}
+        {{ $regions = merge $regions (dict "缅甸" (append $stone (index $regions "缅甸"))) }}
+        {{ $matched = true }}
+      {{ else if in $oname "巴西" }}
+        {{ $regions = merge $regions (dict "巴西" (append $stone (index $regions "巴西"))) }}
+        {{ $matched = true }}
+      {{ else if in $oname "斯里兰卡" }}
+        {{ $regions = merge $regions (dict "斯里兰卡" (append $stone (index $regions "斯里兰卡"))) }}
+        {{ $matched = true }}
+      {{ else if or (in $oname "南非") (in $oname "莫桑") (in $oname "肯尼亚") (in $oname "坦桑") (in $oname "马达加斯加") (in $oname "赞比亚") }}
+        {{ $regions = merge $regions (dict "非洲" (append $stone (index $regions "非洲"))) }}
+        {{ $matched = true }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<article class="stone-detail">
+  <h1 class="stone-title">{{ .Title }}</h1>
+  <p style="color:var(--ink2);font-size:15px;margin-bottom:30px">
+    按产地聚合查看所有石头品种。中国 12 大石头产区 + 5 大海外宝石之乡。
+  </p>
+
+  <section class="stone-section">
+    <h2>🇨🇳 中国主要产地</h2>
+  </section>
+
+  {{ range $region, $list := $regions }}
+    {{ if and $list (not (or (eq $region "缅甸") (eq $region "巴西") (eq $region "斯里兰卡") (eq $region "非洲") (eq $region "其他海外"))) }}
+    <section class="stone-section">
+      <h2 style="border-left-color:var(--green)">{{ $region }} <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $list }} 种</span></h2>
+      <ul class="related-list">
+        {{ range $list }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.name }}</a></li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  {{ end }}
+
+  <section class="stone-section">
+    <h2>🌍 海外主要产地</h2>
+  </section>
+
+  {{ range $region, $list := $regions }}
+    {{ if and $list (or (eq $region "缅甸") (eq $region "巴西") (eq $region "斯里兰卡") (eq $region "非洲")) }}
+    <section class="stone-section">
+      <h2 style="border-left-color:var(--seal)">{{ $region }} <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $list }} 种</span></h2>
+      <ul class="related-list">
+        {{ range $list }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.name }}</a></li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  {{ end }}
+
+  <section class="stone-section">
+    <h2>互动地图（路线图）</h2>
+    <p>下一期会接入 Leaflet 真实地图，按产地 GPS 渲染石头分布点；每个产地点击进入产地详情页（采掘史、贫人点、文化典故、当前行情）。</p>
+  </section>
+</article>
+{{ end }}

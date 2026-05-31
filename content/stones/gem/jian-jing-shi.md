@@ -18,6 +18,19 @@ price_2025:
   source: raw/石头.md (待人工核对)
 status: stub
 updated: 2026-05-31
+images:
+  - { src: jian-jing-shi-01.jpg, credit: raw-html, type: real }
 ---
 
 > 此石头资料正在整理中。如有补充欢迎 [GitHub PR](https://github.com/silvere/StonePu/pulls)。
+
+
+<!-- raw-html-import -->
+## raw-HTML 卡片资料（自动导入）
+
+- **产地** 缅甸抹谷、越南陆安、斯里兰卡、坦桑尼亚
+- **外观** 红、钴蓝、粉橙、变色等；无多色性（区别于红宝石）
+- **品鉴** 折射率恒定、单折射。无热处理溢价 30%–50%。历史上常被误作红宝石。
+- **价格** 缅甸红尖晶 1–3 克拉约 5000–15000 元/克拉；钴蓝大颗每克拉超 3 万美元。
+- **把玩** 镶嵌为主。英国王冠「黑王子红宝石」实为尖晶石。
+

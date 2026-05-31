@@ -16,6 +16,19 @@ price_2025:
   source: raw/石头.md (待人工核对)
 status: stub
 updated: 2026-05-31
+images:
+  - { src: chen-sha-01.jpg, credit: raw-html, type: real }
 ---
 
 > 此石头资料正在整理中。如有补充欢迎 [GitHub PR](https://github.com/silvere/StonePu/pulls)。
+
+
+<!-- raw-html-import -->
+## raw-HTML 卡片资料（自动导入）
+
+- **产地** 贵州铜仁万山、湖南新晃、湘西凤凰
+- **外观** 鲜红至砖红，金刚光泽；大晶体为中国独产
+- **品鉴** 古炼丹「丹」、八宝印泥原料。含汞有毒，观赏为主，勿把玩入口。
+- **价格** 完整大晶体珍贵，宝石级辰砂晶体国际价高。
+- **把玩** 含汞有毒，仅观赏。「中国红」之源。
+

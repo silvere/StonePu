@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{ $stones := where site.RegularPages "Section" "stones" }}
+{{ $byScore := dict }}
+{{ range $stones }}
+  {{ $s := .Params.play_score | default 0 }}
+  {{ if ge $s 1 }}
+    {{ $key := printf "%d" $s }}
+    {{ $existing := index $byScore $key | default slice }}
+    {{ $byScore = merge $byScore (dict $key (append . $existing)) }}
+  {{ end }}
+{{ end }}
+
+<article class="stone-detail">
+  <h1 class="stone-title">{{ .Title }}</h1>
+  <p style="color:var(--ink2);font-size:15px;margin-bottom:30px">
+    盘玩适配度（play_score）是 mindat / GIA 等国际权威完全不覆盖的本土维度，结合 <b>硬度 + 韧性 + 稳定性</b> 三项评估，是中文圈手玩石头爱好者最关心的指标。
+  </p>
+
+  <section class="stone-section">
+    <h2>盘玩适配度评分体系</h2>
+    <ul>
+      <li><b>5 星 — 最适合手盘</b>：硬度 ≥ 6.5，韧性好，怕酸碱但不怕汗液油脂；代表：和田玉、南红、玛瑙、黑曜石、橄榄石（部分）</li>
+      <li><b>4 星 — 适合佩戴盘玩</b>：硬度 ≥ 7 但脆性较大，或硬度稍低但稳定性好；代表：碧玺、水晶、虎眼石、绿幽灵</li>
+      <li><b>3 星 — 可盘但需小心</b>：硬度中等或怕汗碱；代表：菱锰矿、孔雀石、绿松石（高瓷蓝）</li>
+      <li><b>2 星 — 不推荐盘玩</b>：硬度低（4 以下）或怕酸怕水；代表：萤石、蓝铜矿、青金石</li>
+      <li><b>1 星 — 镶嵌/陈列为主</b>：宝石级，不属"盘玩"品类；代表：钻石、红蓝宝、祖母绿、灵璧赏石</li>
+    </ul>
+  </section>
+
+  {{ range $score, $list := $byScore }}
+    {{ if $list }}
+    <section class="stone-section">
+      <h2>{{ if eq $score "5" }}5 ★ 最适合手盘
+        {{ else if eq $score "4" }}4 ★ 适合佩戴盘玩
+        {{ else if eq $score "3" }}3 ★ 可盘但需小心
+        {{ else if eq $score "2" }}2 ★ 不推荐盘玩
+        {{ else }}1 ★ 镶嵌 / 陈列为主{{ end }}
+        <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $list }} 种</span>
+      </h2>
+      <ul class="related-list">
+        {{ range $list }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.name }}</a></li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  {{ end }}
+
+  <section class="stone-section">
+    <h2>盘玩三诫</h2>
+    <ol>
+      <li><b>盘前洗手</b>：手上的化学品（护手霜、洗手液、香水）是盘玩头号杀手</li>
+      <li><b>少盘多戴</b>：直接佩戴比手盘对玉石更好，皮肤油脂自然渗透</li>
+      <li><b>定期休息</b>：连续盘 30 分钟以上石头会"过热"，包浆容易反复</li>
+    </ol>
+  </section>
+</article>
+{{ end }}

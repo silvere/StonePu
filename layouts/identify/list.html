@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{ $stones := where site.RegularPages "Section" "stones" }}
+<article class="stone-detail">
+  <h1 class="stone-title">{{ .Title }}</h1>
+  <p style="color:var(--ink2);font-size:15px;margin-bottom:30px">
+    按硬度区间快速定位品种，是矿物学/宝石学最经典的一级鉴别抓手。
+  </p>
+
+  {{ $buckets := slice
+    (dict "label" "硬度 9-10（极硬）" "min" 9.0 "max" 10.1)
+    (dict "label" "硬度 7-8.5（高硬）" "min" 7.0 "max" 8.99)
+    (dict "label" "硬度 5.5-6.9（中硬）" "min" 5.5 "max" 6.99)
+    (dict "label" "硬度 3-5.4（中等）" "min" 3.0 "max" 5.49)
+    (dict "label" "硬度 1-2.9（低硬）" "min" 1.0 "max" 2.99)
+  }}
+
+  {{ range $buckets }}
+    {{ $min := .min }}
+    {{ $max := .max }}
+    {{ $matched := slice }}
+    {{ range $stones }}
+      {{ $h := .Params.hardness }}
+      {{ if $h }}
+        {{ $hstr := printf "%v" $h }}
+        {{ $first := index (split $hstr "-") 0 }}
+        {{ $first = index (split $first "–") 0 }}
+        {{ $first = index (split $first "~") 0 }}
+        {{ $hf := float ($first | strings.TrimSpace) }}
+        {{ if and (ge $hf $min) (le $hf $max) }}
+          {{ $matched = $matched | append . }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if $matched }}
+    <section class="stone-section">
+      <h2>{{ .label }} <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $matched }} 种</span></h2>
+      <ul class="related-list">
+        {{ range $matched }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.name }} <span style="font-size:11px;color:var(--gold)">{{ .Params.hardness }}</span></a></li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  {{ end }}
+
+  <section class="stone-section">
+    <h2>常见易混对照</h2>
+    <table class="compare-table">
+      <thead><tr><th>易混组合</th><th>关键区别</th></tr></thead>
+      <tbody>
+        <tr><td><b>钻石 vs 锆石 vs 莫桑石</b></td><td>折射率：钻 2.42 / 锆 1.92-1.99 / 莫桑 2.65；DiamondView 仪器最可靠</td></tr>
+        <tr><td><b>红宝石 vs 尖晶石</b></td><td>尖晶石折射率恒定 1.718、无多色性；红宝有强多色性</td></tr>
+        <tr><td><b>和田玉 vs 翡翠</b></td><td>硬度：软玉 6-6.5 / 硬玉 6.5-7；结构：毛毡状 vs 纤维交织</td></tr>
+        <tr><td><b>翡翠 vs 绿玉髓（澳洲玉）</b></td><td>绿玉髓比重 2.6 远低于翡翠 3.33；翠色无苍蝇翅结构</td></tr>
+        <tr><td><b>南红玛瑙 vs 战国红</b></td><td>南红色泽柿子红/锦红；战国红黄红相间缠丝</td></tr>
+        <tr><td><b>绿松石 vs 染色菱镁矿</b></td><td>绿松石密度 2.6-2.9、有铁线；菱镁矿染色后泡水掉色</td></tr>
+        <tr><td><b>琥珀 vs 柯巴树脂</b></td><td>琥珀年代 ≥ 2500 万年；柯巴遇酒精变粘</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stone-section">
+    <h2>认准证书 — 国内权威鉴定机构</h2>
+    <ul>
+      <li><b>NGTC</b> — 国家珠宝玉石质量监督检验中心（最权威）</li>
+      <li><b>GIC</b> — 中国地质大学（武汉）珠宝学院</li>
+      <li><b>各省级珠宝玉石质检中心</b> — 江苏 / 广东 / 云南 / 新疆等地</li>
+      <li><b>国际</b>：GIA（美）、Gübelin / SSEF（瑞）、GRS（泰）、AIGS（泰）</li>
+    </ul>
+  </section>
+</article>
+{{ end }}

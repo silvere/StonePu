@@ -30,7 +30,7 @@ play_score: 1
 play_notes: 首饰镶嵌为主，硬度虽高但有完全解理，受重击仍可能崩口；不属于"盘玩"品类。
 culture: 4 月生辰石，象征永恒爱情；自古作为权力与财富的终极符号。
 images:
-  - { src: _default.svg, credit: placeholder, type: placeholder }
+  - { src: diamond-01.jpg, credit: raw-html, type: real }
 related: [cultured-diamond, zircon, moissanite]
 updated: 2026-05-31
 status: full
@@ -52,3 +52,14 @@ status: full
 ## 文化与历史
 
 钻石作为订婚戒的传统始于 1947 年戴比尔斯"A diamond is forever"营销 campaign。在此之前，蓝宝石、红宝石是更主流的订婚石。
+
+
+<!-- raw-html-import -->
+## raw-HTML 卡片资料（自动导入）
+
+- **产地** 南非、博茨瓦纳、俄罗斯、澳大利亚、加拿大
+- **外观** 多为无色透明，金刚光泽极强、火彩夺目；亦有黄、粉、蓝、绿等彩钻
+- **品鉴** 自然界最硬。看 4C——克拉、颜色(D–Z)、净度(FL–I)、切工，以国际 Rapaport 报价为基准；认 GIA/NGTC 证书。
+- **价格** 1 克拉裸钻约 4 万–16 万元，顶级 D/FL 约 24 万；2024 年天然钻价整体跌约 14%。
+- **把玩** 镶嵌首饰为主，非盘玩品类。
+
