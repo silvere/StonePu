@@ -1,0 +1,74 @@
+baseURL = "https://stonepu.pages.dev/"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh-cn"
+title = "石谱 · 手玩石头知识库"
+hasCJKLanguage = true
+enableEmoji = false
+enableRobotsTXT = true
+enableGitInfo = true
+
+[params]
+  description = "覆盖六大类 250+ 石头品种的中文知识库，专注手玩盘玩、产地人文与品鉴细节。"
+  author = "Jerry Sun"
+  subtitle = "STONE · ATLAS · 手玩石头知识库"
+  seal = "石谱"
+  defaultCover = "/images/stones/_default.svg"
+
+[params.categories]
+  gem = { name = "宝石玉石", color = "a", target = 55 }
+  quartz = { name = "水晶石英", color = "b", target = 45 }
+  ornamental = { name = "传统赏石", color = "a", target = 70 }
+  mineral = { name = "矿物晶体", color = "b", target = 40 }
+  fossil = { name = "化石", color = "a", target = 20 }
+  special = { name = "陨石·印章·其他", color = "b", target = 20 }
+
+[permalinks]
+  stones = "/stones/:slug/"
+  origins = "/origins/:slug/"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 4
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
+
+[taxonomies]
+  category = "categories"
+  origin = "origins"
+  tag = "tags"
+
+[[menu.main]]
+  name = "首页"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  name = "全部石头"
+  url = "/stones/"
+  weight = 20
+
+[[menu.main]]
+  name = "产地地图"
+  url = "/origins/"
+  weight = 30
+
+[[menu.main]]
+  name = "盘玩专栏"
+  url = "/play-guide/"
+  weight = 40
+
+[[menu.main]]
+  name = "品鉴速查"
+  url = "/identify/"
+  weight = 50
+
+[[menu.main]]
+  name = "术语表"
+  url = "/glossary/"
+  weight = 60

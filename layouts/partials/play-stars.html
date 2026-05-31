@@ -1,0 +1,10 @@
+{{- $n := . | int -}}
+{{- $stars := "" -}}
+{{- range seq 5 -}}
+  {{- if le . $n -}}
+    {{- $stars = printf "%s★" $stars -}}
+  {{- else -}}
+    {{- $stars = printf "%s☆" $stars -}}
+  {{- end -}}
+{{- end -}}
+<span class="play-stars">{{ $stars }}</span>

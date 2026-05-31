@@ -1,0 +1,47 @@
+gem:
+  name: 宝石玉石
+  slug: gem
+  color: "#a83b1f"
+  description: 钻石、红蓝宝、祖母绿、和田玉、翡翠等典型贵重宝石与玉石
+  target: 55
+  weight: 10
+
+quartz:
+  name: 水晶石英
+  slug: quartz
+  color: "#9c6b3f"
+  description: 各色水晶、玛瑙、玉髓等石英大家族品种
+  target: 45
+  weight: 20
+
+ornamental:
+  name: 传统赏石
+  slug: ornamental
+  color: "#3f5e4e"
+  description: 灵璧、太湖、英石、昆石与各地名石、奇石
+  target: 70
+  weight: 30
+
+mineral:
+  name: 矿物晶体
+  slug: mineral
+  color: "#5b6c8d"
+  description: 萤石、方解石、菱锰矿、辰砂、孔雀石等矿物结晶标本
+  target: 40
+  weight: 40
+
+fossil:
+  name: 化石
+  slug: fossil
+  color: "#7a5b3a"
+  description: 三叶虫、菊石、硅化木、琥珀、鱼化石等生物化石
+  target: 20
+  weight: 50
+
+special:
+  name: 陨石 · 印章 · 其他
+  slug: special
+  color: "#3a3a3a"
+  description: 陨石、寿山石/青田石等印章石、煤精、太岁等特殊收藏类
+  target: 20
+  weight: 60

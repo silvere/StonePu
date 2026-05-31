@@ -1,0 +1,125 @@
+{{ define "main" }}
+{{ $cat := .Params.category | default "gem" }}
+{{ $catName := (index site.Data.categories $cat).name | default $cat }}
+{{ $img := "/images/stones/_default.svg" }}
+{{ with .Params.images }}
+  {{ $first := index . 0 }}
+  {{ $img = printf "/images/stones/%s" $first.src }}
+{{ end }}
+<article class="stone-detail">
+  <div class="stone-hero">
+    <img class="hero-img" src="{{ $img }}" alt="{{ .Params.name }}">
+    <div>
+      <span class="cat-tag cat-{{ $cat }}" style="position:static;display:inline-block;margin-bottom:14px;">{{ $catName }}</span>
+      <h1 class="stone-title">{{ .Params.name }}</h1>
+      {{ with .Params.aliases }}
+      <div class="stone-aliases">{{ delimit . " · " }}</div>
+      {{ end }}
+      <div class="stone-stats">
+        {{ with .Params.composition }}<div class="stone-stat"><span class="label">成分</span><span class="value">{{ . }}</span></div>{{ end }}
+        {{ with .Params.crystal_system }}<div class="stone-stat"><span class="label">晶系</span><span class="value">{{ . }}</span></div>{{ end }}
+        {{ with .Params.hardness }}<div class="stone-stat"><span class="label">硬度</span><span class="value">{{ . }}</span></div>{{ end }}
+        {{ with .Params.density }}<div class="stone-stat"><span class="label">密度</span><span class="value">{{ . }} g/cm³</span></div>{{ end }}
+        {{ with .Params.refractive_index }}<div class="stone-stat"><span class="label">折射率</span><span class="value">{{ . }}</span></div>{{ end }}
+        {{ with .Params.play_score }}<div class="stone-stat"><span class="label">盘玩适配</span><span class="value">{{ partial "play-stars.html" . }}</span></div>{{ end }}
+      </div>
+    </div>
+  </div>
+
+  {{ with .Params.appearance }}
+  <section class="stone-section">
+    <h2>外观特征</h2>
+    <p>{{ . }}</p>
+  </section>
+  {{ end }}
+
+  {{ with .Params.origin }}
+  <section class="stone-section">
+    <h2>主要产地</h2>
+    <ul>
+      {{ range . }}
+      <li><b>{{ .name }}</b>{{ with .note }} — {{ . }}{{ end }}</li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ with .Params.identification }}
+  <section class="stone-section">
+    <h2>品鉴鉴别</h2>
+    <ul>
+      {{ range . }}
+      <li>{{ . | safeHTML }}</li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ $price := .Params.price_2025 }}
+  {{ if not $price }}{{ $price = .Params.price_2024 }}{{ end }}
+  {{ with $price }}
+  <section class="stone-section">
+    <h2>市场参考价 <span style="font-size:13px;color:var(--ink2);font-weight:300">2024–2025</span></h2>
+    <div class="price-block">
+      <div class="range">
+        {{ if .range_cny }}
+          ¥{{ index .range_cny 0 | lang.FormatNumberCustom 0 }} – ¥{{ index .range_cny 1 | lang.FormatNumberCustom 0 }} / {{ .per }}
+        {{ else if .text }}{{ .text }}{{ end }}
+      </div>
+      <div class="meta-line">
+        置信度：<span class="confidence-{{ .confidence | default "medium" }}">{{ .confidence | default "medium" }}</span>
+        {{ with .source }} · 来源：{{ . }}{{ end }}
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:var(--ink2);">
+      ⚠️ 价格仅为市场参考；翡翠/和田玉/南红等品类无官方统一报价，购买请<b>看货议价 + 认准证书</b>。
+    </p>
+  </section>
+  {{ end }}
+
+  {{ with .Params.play_notes }}
+  <section class="stone-section">
+    <h2>盘玩养护</h2>
+    <p>{{ . }}</p>
+  </section>
+  {{ end }}
+
+  {{ with .Params.culture }}
+  <section class="stone-section">
+    <h2>文化背景</h2>
+    <p>{{ . }}</p>
+  </section>
+  {{ end }}
+
+  {{ if .Content }}
+  <section class="stone-section">
+    <h2>深入了解</h2>
+    <div class="stone-body">{{ .Content }}</div>
+  </section>
+  {{ end }}
+
+  {{ with .Params.related }}
+  <section class="stone-section">
+    <h2>相似 / 易混石头</h2>
+    <ul class="related-list">
+      {{ range . }}
+        {{ $slug := . }}
+        {{ $page := site.GetPage (printf "/stones/%s" $slug) }}
+        {{ if $page }}
+        <li><a href="{{ $page.RelPermalink }}">{{ $page.Params.name }}</a></li>
+        {{ else }}
+        <li><a href="#" style="opacity:.5;pointer-events:none">{{ $slug }}（待补）</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <section class="stone-section">
+    <p style="font-size:12px;color:var(--ink2);opacity:.7;">
+      最后更新：{{ .Params.updated | default (.Date.Format "2006-01-02") }} ·
+      <a href="https://github.com/silvere/StonePu/edit/main/content/{{ .File.Path }}" target="_blank" rel="noopener">在 GitHub 上编辑</a>
+    </p>
+  </section>
+</article>
+{{ end }}

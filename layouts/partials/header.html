@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="brand">
+    <div class="seal">{{ .Site.Params.seal | default "石谱" }}</div>
+    <h1><a href="{{ .Site.BaseURL | relURL }}">{{ .Site.Title }}</a></h1>
+    <div class="subtitle">{{ .Site.Params.subtitle | default "STONE · ATLAS · 中文手玩石头知识库" }}</div>
+    {{ if .IsHome }}
+    <p class="lead">{{ .Site.Params.description }}</p>
+    <div class="stats">
+      {{ $total := len (where site.RegularPages "Section" "stones") }}
+      <div class="stat"><b>{{ $total }}</b><span>已收录品种</span></div>
+      <div class="stat"><b>6</b><span>大类</span></div>
+      <div class="stat"><b>250+</b><span>目标规模</span></div>
+    </div>
+    {{ end }}
+    <nav class="site-nav">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} class="active"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

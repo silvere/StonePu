@@ -1,0 +1,44 @@
+{{/* 接收单个 stone page，渲染为列表卡片 */}}
+{{ $cat := .Params.category | default "gem" }}
+{{ $catName := (index site.Data.categories $cat).name | default $cat }}
+{{ $img := "/images/stones/_default.svg" }}
+{{ with .Params.images }}
+  {{ $first := index . 0 }}
+  {{ $img = printf "/images/stones/%s" $first.src }}
+{{ end }}
+<a class="card" href="{{ .RelPermalink }}" data-cat="{{ $cat }}" data-name="{{ .Params.name }}" data-aliases="{{ delimit (.Params.aliases | default slice) " " }}" data-origin="{{ delimit (apply (.Params.origin | default slice) "index" "." "name") " " }}" data-sub="{{ .Params.subcategory | default "" }}" data-play="{{ .Params.play_score | default 0 }}">
+  <div class="card-media">
+    <img class="main-img" src="{{ $img }}" alt="{{ .Params.name }}" loading="lazy">
+    <span class="cat-tag cat-{{ $cat }}">{{ $catName }}</span>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>{{ .Params.name }}</h3>
+      {{ with .Params.subcategory }}<span class="sub">{{ . }}</span>{{ end }}
+    </div>
+    <div class="meta">
+      {{ with .Params.hardness }}<span class="chip hardness">硬度 {{ . }}</span>{{ end }}
+      {{ with .Params.play_score }}<span class="chip play">盘玩 {{ partial "play-stars.html" . }}</span>{{ end }}
+    </div>
+    <dl>
+      {{ with .Params.origin }}
+      <dt>主要产地</dt>
+      <dd>{{ delimit (apply . "index" "." "name") "、" }}</dd>
+      {{ end }}
+      {{ with .Params.appearance }}
+      <dt>外观特征</dt>
+      <dd>{{ . | truncate 80 }}</dd>
+      {{ end }}
+      {{ $price := .Params.price_2025 }}
+      {{ if not $price }}{{ $price = .Params.price_2024 }}{{ end }}
+      {{ with $price }}
+      <dt>市场参考价</dt>
+      <dd class="price confidence-{{ .confidence | default "medium" }}">
+        {{ if .range_cny }}
+          ¥{{ index .range_cny 0 }} – ¥{{ index .range_cny 1 }} / {{ .per }}
+        {{ else if .text }}{{ .text }}{{ end }}
+      </dd>
+      {{ end }}
+    </dl>
+  </div>
+</a>

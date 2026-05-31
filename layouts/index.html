@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="controls">
+  <input id="search" class="search" type="search" placeholder="搜索：石头名 / 别称 / 产地 / 子类…" autocomplete="off">
+  <div id="filters" class="filters">
+    <button class="filt active" data-f="all">全部</button>
+    {{ range $key, $cat := site.Data.categories }}
+    <button class="filt" data-f="{{ $key }}">{{ $cat.name }}</button>
+    {{ end }}
+    <button class="filt" data-f="play5">高盘玩适配</button>
+  </div>
+</section>
+<div id="countbar" class="count-bar"></div>
+<section id="grid" class="grid">
+  {{ range (where site.RegularPages "Section" "stones") }}
+    {{ partial "stone-card.html" . }}
+  {{ end }}
+  <div id="empty" class="empty" style="display:none">— 暂无匹配品种 —</div>
+</section>
+{{ end }}
