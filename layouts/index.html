@@ -24,10 +24,10 @@
   </div>
   <div class="featured-grid">
     {{ range $featured }}
-    {{ $img := "/images/stones/_default.svg" }}
-    {{ with .Params.images }}{{ $img = printf "/images/stones/%s" (index . 0).src }}{{ end }}
+    {{ $img := "images/stones/_default.svg" }}
+    {{ with .Params.images }}{{ $img = printf "images/stones/%s" (index . 0).src }}{{ end }}
     <a class="featured-item" href="{{ .RelPermalink }}">
-      <img src="{{ $img }}" alt="{{ .Params.name }}" loading="lazy">
+      <img src="{{ $img | absURL }}" alt="{{ .Params.name }}" loading="lazy">
       <div class="featured-name">
         {{ .Params.name }}
         <span class="featured-sub">{{ .Params.subcategory | default ((index hugo.Data.categories .Params.category).name | default "") }}</span>

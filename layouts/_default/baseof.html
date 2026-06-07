@@ -8,9 +8,10 @@
 <meta name="author" content="{{ .Site.Params.author }}">
 {{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | absURL }}">
 {{ block "head" . }}{{ end }}
 </head>
+<script>window.STONEPU_BASE = {{ "" | relURL | jsonify }};</script>
 <body>
 {{ partial "header.html" . }}
 <main>

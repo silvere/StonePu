@@ -20,14 +20,14 @@
 </aside>
 {{ $images := slice }}
 {{ with .Params.images }}{{ $images = . }}{{ end }}
-{{ $firstImg := "/images/stones/_default.svg" }}
+{{ $firstImg := "images/stones/_default.svg" }}
 {{ $firstLabel := "" }}
 {{ with $images }}
   {{ with index . 0 }}
     {{ if .url }}
       {{ $firstImg = .url }}
     {{ else }}
-      {{ $firstImg = printf "/images/stones/%s" .src }}
+      {{ $firstImg = printf "images/stones/%s" .src }}
     {{ end }}
     {{ $firstLabel = .label | default "" }}
   {{ end }}
@@ -39,18 +39,20 @@
     {{/* ── 图库 ── */}}
     <div class="stone-gallery">
       <div class="gallery-main">
-        <img src="{{ $firstImg }}" alt="{{ .Params.name }}" loading="lazy">
+        <img src="{{ $firstImg | absURL }}" alt="{{ .Params.name }}" loading="lazy">
         {{ if $firstLabel }}<div class="gallery-label">{{ $firstLabel }}</div>{{ end }}
       </div>
       {{ if gt (len $images) 1 }}
       <div class="gallery-thumbs">
         {{ range $i, $img := $images }}
-        {{ $thumbSrc := printf "/images/stones/%s" ($img.src | default "_default.svg") }}
+        {{ $thumbSrc := printf "images/stones/%s" ($img.src | default "_default.svg") }}
         {{ with $img.url }}{{ $thumbSrc = . }}{{ end }}
+        {{ $thumbURL := $thumbSrc }}
+        {{ if not (or (hasPrefix $thumbSrc "http://") (hasPrefix $thumbSrc "https://")) }}{{ $thumbURL = $thumbSrc | absURL }}{{ end }}
         <div class="gallery-thumb{{ if eq $i 0 }} active{{ end }}"
-             data-src="{{ $thumbSrc }}"
+             data-src="{{ $thumbURL }}"
              data-label="{{ $img.label | default $img.type }}">
-          <img src="{{ $thumbSrc }}" alt="{{ $img.label | default $.Params.name }}" loading="lazy">
+          <img src="{{ $thumbURL }}" alt="{{ $img.label | default $.Params.name }}" loading="lazy">
           {{ with $img.label }}<span class="thumb-label">{{ . }}</span>{{ end }}
         </div>
         {{ end }}

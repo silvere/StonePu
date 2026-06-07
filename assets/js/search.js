@@ -34,8 +34,9 @@
         document.head.appendChild(s);
       });
     }
-    // 2. 拉索引
-    const res = await fetch('/index.json');
+    // 2. 拉索引（兼容 GitHub Pages 子路径部署）
+    const base = (window.STONEPU_BASE || '/').replace(/\/+$/, '/') || '/';
+    const res = await fetch(base + 'index.json');
     const data = await res.json();
     fuse = new window.Fuse(data.items || [], {
       keys: [

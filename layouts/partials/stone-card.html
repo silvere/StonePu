@@ -1,10 +1,10 @@
 {{/* 接收单个 stone page，渲染为列表卡片 */}}
 {{ $cat := .Params.category | default "gem" }}
 {{ $catName := (index hugo.Data.categories $cat).name | default $cat }}
-{{ $img := "/images/stones/_default.svg" }}
+{{ $img := "images/stones/_default.svg" }}
 {{ with .Params.images }}
   {{ $first := index . 0 }}
-  {{ $img = printf "/images/stones/%s" $first.src }}
+  {{ $img = printf "images/stones/%s" $first.src }}
 {{ end }}
 
 {{/* ── 计算价格档位 chip ── */}}
@@ -31,7 +31,7 @@
 
 <a class="card" href="{{ .RelPermalink }}" data-cat="{{ $cat }}" data-name="{{ .Params.name }}" data-aliases="{{ delimit (.Params.aliases | default slice) " " }}" data-origin="{{ delimit (apply (.Params.origin | default slice) "index" "." "name") " " }}" data-sub="{{ .Params.subcategory | default "" }}" data-play="{{ .Params.play_score | default 0 }}">
   <div class="card-media">
-    <img class="main-img" src="{{ $img }}" alt="{{ .Params.name }}" loading="lazy">
+    <img class="main-img" src="{{ $img | absURL }}" alt="{{ .Params.name }}" loading="lazy">
     <span class="cat-tag cat-{{ $cat }}">{{ $catName }}</span>
   </div>
   <div class="card-body">
