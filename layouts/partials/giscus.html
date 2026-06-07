@@ -1,0 +1,42 @@
+{{/* 评论区：Giscus（GitHub Discussions 后端） + 未启用时降级为外链占位 */}}
+{{ $g := site.Params.giscus | default dict }}
+{{ $enabled := and $g.enabled $g.repoId $g.categoryId }}
+{{ $repo := $g.repo | default "silvere/StonePu" }}
+
+<section class="comments-section" id="comments">
+  <h2>石友评论 · 截图分享</h2>
+  {{ if $enabled }}
+  <p class="comments-hint">
+    用 GitHub 账号登录即可评论。<b>截图直接 <kbd>⌘V</kbd> / <kbd>Ctrl+V</kbd> 粘贴上传</b>，支持 markdown 表格、链接、emoji。
+  </p>
+  <div id="giscus-container" class="giscus-container"
+       data-repo="{{ $g.repo }}"
+       data-repo-id="{{ $g.repoId }}"
+       data-category="{{ $g.category }}"
+       data-category-id="{{ $g.categoryId }}"
+       data-mapping="{{ $g.mapping | default "pathname" }}"
+       data-strict="0"
+       data-reactions-enabled="{{ $g.reactionsEnabled | default "1" }}"
+       data-emit-metadata="{{ $g.emitMetadata | default "0" }}"
+       data-input-position="{{ $g.inputPosition | default "bottom" }}"
+       data-theme="{{ $g.theme | default "light" }}"
+       data-lang="{{ $g.lang | default "zh-CN" }}">
+    <noscript>需要启用 JavaScript 才能加载评论区。</noscript>
+  </div>
+  {{ else }}
+  <p class="comments-hint">
+    评论区接入中。当前可前往
+    <a href="https://github.com/{{ $repo }}/discussions" target="_blank" rel="noopener">
+      GitHub Discussions ↗
+    </a>
+    讨论本页内容，或在
+    <a href="https://github.com/{{ $repo }}/issues/new" target="_blank" rel="noopener">
+      Issue 中反馈 ↗
+    </a>
+    。
+  </p>
+  <p class="comments-hint comments-setup-hint">
+    <small>站长 setup：在 <code>hugo.toml</code> 的 <code>[params.giscus]</code> 填入 <code>repoId</code> / <code>categoryId</code> 并把 <code>enabled = true</code>，详见 <a href="https://giscus.app" target="_blank" rel="noopener">giscus.app</a></small>
+  </p>
+  {{ end }}
+</section>

@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" . }}
+<article class="stone-detail">
+  <p class="text-meta text-seal text-spaced-md">⚠ 打假指南 · 风险等级：{{ .Params.risk_level }}</p>
+  <h1 class="stone-title">{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="section-intro text-intro-lg">{{ . }}</p>{{ end }}
+  <div class="stone-body">{{ .Content }}</div>
+  {{ partial "giscus.html" . }}
+  <nav class="pager">
+    {{ with .PrevInSection }}<a class="pager-prev" href="{{ .RelPermalink }}"><div class="pager-dir">← 上一篇</div><div class="pager-title">{{ .Title }}</div></a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a class="pager-next" href="{{ .RelPermalink }}"><div class="pager-dir">下一篇 →</div><div class="pager-title">{{ .Title }}</div></a>{{ else }}<span></span>{{ end }}
+  </nav>
+</article>
+{{ end }}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" . }}
+<article class="stone-detail">
+  <p class="text-meta text-gold text-spaced-md">{{ .Params.institution }}</p>
+  <h1 class="stone-title">{{ .Title }}</h1>
+  <div class="stone-stats mb-30">
+    <div class="stone-stat"><span class="label">品类</span><span class="value">{{ .Params.stone_category }}</span></div>
+    <div class="stone-stat"><span class="label">年代</span><span class="value">{{ .Params.period }}</span></div>
+    <div class="stone-stat"><span class="label">估值</span><span class="value">{{ .Params.estimated_value }}</span></div>
+  </div>
+  {{ with .Params.summary }}<p class="section-intro text-intro-lg">{{ . }}</p>{{ end }}
+  <div class="stone-body">{{ .Content }}</div>
+  {{ partial "giscus.html" . }}
+  <nav class="pager">
+    {{ with .PrevInSection }}<a class="pager-prev" href="{{ .RelPermalink }}"><div class="pager-dir">← 上一件</div><div class="pager-title">{{ .Title }}</div></a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a class="pager-next" href="{{ .RelPermalink }}"><div class="pager-dir">下一件 →</div><div class="pager-title">{{ .Title }}</div></a>{{ else }}<span></span>{{ end }}
+  </nav>
+</article>
+{{ end }}

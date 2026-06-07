@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="stone-detail">
+  <h1 class="stone-title">{{ .Title }}</h1>
+  <p class="section-intro">{{ .Description }}</p>
+  <div class="grid">
+    {{ range .Pages.ByDate.Reverse }}
+    <a class="card" href="{{ .RelPermalink }}">
+      <div class="card-body">
+        <div class="card-head">
+          <h3>{{ .Title }}</h3>
+          <span class="sub text-seal">{{ .Params.risk_level | default "high" }}</span>
+        </div>
+        <p class="text-meta">{{ .Params.summary }}</p>
+        <small class="text-gold">针对品类：{{ .Params.target_stone }}</small>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

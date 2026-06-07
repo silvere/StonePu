@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "breadcrumb.html" . }}
+<article class="stone-detail">
+  <p class="text-meta text-gold text-spaced-lg">{{ .Date.Format "2006 年 1 月" }} 季度快讯</p>
+  <h1 class="stone-title">{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="section-intro text-intro-lg">{{ . }}</p>{{ end }}
+  <div class="stone-body">{{ .Content }}</div>
+  {{ partial "giscus.html" . }}
+  <nav class="pager">
+    {{ with .PrevInSection }}<a class="pager-prev" href="{{ .RelPermalink }}"><div class="pager-dir">← 上一期</div><div class="pager-title">{{ .Title }}</div></a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a class="pager-next" href="{{ .RelPermalink }}"><div class="pager-dir">下一期 →</div><div class="pager-title">{{ .Title }}</div></a>{{ else }}<span></span>{{ end }}
+  </nav>
+</article>
+{{ end }}

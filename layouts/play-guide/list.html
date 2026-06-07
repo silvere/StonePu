@@ -12,9 +12,11 @@
 
 <article class="stone-detail">
   <h1 class="stone-title">{{ .Title }}</h1>
-  <p style="color:var(--ink2);font-size:15px;margin-bottom:30px">
+  <p class="section-intro">
     盘玩适配度（play_score）是 mindat / GIA 等国际权威完全不覆盖的本土维度，结合 <b>硬度 + 韧性 + 稳定性</b> 三项评估，是中文圈手玩石头爱好者最关心的指标。
   </p>
+
+  <input id="play-search" class="local-search" type="search" placeholder="搜索石头：如 和田玉 / 绿松石…" autocomplete="off">
 
   <section class="stone-section">
     <h2>盘玩适配度评分体系</h2>
@@ -29,13 +31,13 @@
 
   {{ range $score, $list := $byScore }}
     {{ if $list }}
-    <section class="stone-section">
+    <section class="stone-section" data-score="{{ $score }}">
       <h2>{{ if eq $score "5" }}5 ★ 最适合手盘
         {{ else if eq $score "4" }}4 ★ 适合佩戴盘玩
         {{ else if eq $score "3" }}3 ★ 可盘但需小心
         {{ else if eq $score "2" }}2 ★ 不推荐盘玩
         {{ else }}1 ★ 镶嵌 / 陈列为主{{ end }}
-        <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $list }} 种</span>
+        <span class="h2-count">{{ len $list }} 种</span>
       </h2>
       <ul class="related-list">
         {{ range $list }}
@@ -55,4 +57,24 @@
     </ol>
   </section>
 </article>
+<script>
+(function () {
+  const input = document.getElementById('play-search');
+  if (!input) return;
+  const filterSections = [...document.querySelectorAll('.stone-section[data-score]')];
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    filterSections.forEach(sec => {
+      const lis = [...sec.querySelectorAll('.related-list > li')];
+      let anyVisible = false;
+      lis.forEach(li => {
+        const ok = !q || li.textContent.toLowerCase().includes(q);
+        li.style.display = ok ? '' : 'none';
+        if (ok) anyVisible = true;
+      });
+      sec.style.display = (!q || anyVisible) ? '' : 'none';
+    });
+  });
+})();
+</script>
 {{ end }}

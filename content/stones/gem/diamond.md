@@ -31,6 +31,9 @@ play_notes: 首饰镶嵌为主，硬度虽高但有完全解理，受重击仍�
 culture: 4 月生辰石，象征永恒爱情；自古作为权力与财富的终极符号。
 images:
   - { src: diamond-01.jpg, credit: raw-html, type: real }
+  - { src: diamond-02.jpg, type: raw, label: '钻石原石/八面体晶' }
+  - { src: diamond-03.jpg, type: quality, label: '现代圆钻切工裸石' }
+  - { src: diamond-04.jpg, type: jewelry, label: '钻石戒指' }
 related: [cultured-diamond, zircon, moissanite]
 updated: 2026-05-31
 status: full

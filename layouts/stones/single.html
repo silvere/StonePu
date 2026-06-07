@@ -1,16 +1,66 @@
 {{ define "main" }}
+{{ partial "breadcrumb.html" . }}
 {{ $cat := .Params.category | default "gem" }}
 {{ $catName := (index hugo.Data.categories $cat).name | default $cat }}
-{{ $img := "/images/stones/_default.svg" }}
-{{ with .Params.images }}
-  {{ $first := index . 0 }}
-  {{ $img = printf "/images/stones/%s" $first.src }}
+
+{{/* ── 浮动 TOC（仅桌面端 ≥ 1100px 显示） ── */}}
+<aside class="toc-floating" aria-label="目录导航">
+  <div class="toc-sticky-title">本页目录</div>
+  <ul>
+    {{ if .Params.appearance }}<li><a href="#appearance">外观特征</a></li>{{ end }}
+    {{ if .Params.origin }}<li><a href="#origin">主要产地</a></li>{{ end }}
+    {{ if .Params.identification }}<li><a href="#identification">品鉴鉴别</a></li>{{ end }}
+    {{ if .Params.grading }}<li><a href="#grading">定价维度</a></li>{{ end }}
+    {{ if or .Params.price_2025 .Params.price_2024 }}<li><a href="#price">市场参考价</a></li>{{ end }}
+    {{ if .Params.play_notes }}<li><a href="#play">盘玩养护</a></li>{{ end }}
+    {{ if .Params.culture }}<li><a href="#culture">文化背景</a></li>{{ end }}
+    {{ if .Content }}<li><a href="#more">深入了解</a></li>{{ end }}
+    {{ if .Params.related }}<li><a href="#related">相似 / 易混</a></li>{{ end }}
+  </ul>
+</aside>
+{{ $images := slice }}
+{{ with .Params.images }}{{ $images = . }}{{ end }}
+{{ $firstImg := "/images/stones/_default.svg" }}
+{{ $firstLabel := "" }}
+{{ with $images }}
+  {{ with index . 0 }}
+    {{ if .url }}
+      {{ $firstImg = .url }}
+    {{ else }}
+      {{ $firstImg = printf "/images/stones/%s" .src }}
+    {{ end }}
+    {{ $firstLabel = .label | default "" }}
+  {{ end }}
 {{ end }}
+
 <article class="stone-detail">
   <div class="stone-hero">
-    <img class="hero-img" src="{{ $img }}" alt="{{ .Params.name }}">
+
+    {{/* ── 图库 ── */}}
+    <div class="stone-gallery">
+      <div class="gallery-main">
+        <img src="{{ $firstImg }}" alt="{{ .Params.name }}" loading="lazy">
+        {{ if $firstLabel }}<div class="gallery-label">{{ $firstLabel }}</div>{{ end }}
+      </div>
+      {{ if gt (len $images) 1 }}
+      <div class="gallery-thumbs">
+        {{ range $i, $img := $images }}
+        {{ $thumbSrc := printf "/images/stones/%s" ($img.src | default "_default.svg") }}
+        {{ with $img.url }}{{ $thumbSrc = . }}{{ end }}
+        <div class="gallery-thumb{{ if eq $i 0 }} active{{ end }}"
+             data-src="{{ $thumbSrc }}"
+             data-label="{{ $img.label | default $img.type }}">
+          <img src="{{ $thumbSrc }}" alt="{{ $img.label | default $.Params.name }}" loading="lazy">
+          {{ with $img.label }}<span class="thumb-label">{{ . }}</span>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+
+    {{/* ── 基础信息面板 ── */}}
     <div>
-      <span class="cat-tag cat-{{ $cat }}" style="position:static;display:inline-block;margin-bottom:14px;">{{ $catName }}</span>
+      <span class="cat-tag cat-{{ $cat }} tag-inline">{{ $catName }}</span>
       <h1 class="stone-title">{{ .Params.name }}</h1>
       {{ with .Params.aliases }}
       <div class="stone-aliases">{{ delimit . " · " }}</div>
@@ -27,14 +77,14 @@
   </div>
 
   {{ with .Params.appearance }}
-  <section class="stone-section">
+  <section class="stone-section" id="appearance">
     <h2>外观特征</h2>
     <p>{{ . }}</p>
   </section>
   {{ end }}
 
   {{ with .Params.origin }}
-  <section class="stone-section">
+  <section class="stone-section" id="origin">
     <h2>主要产地</h2>
     <ul>
       {{ range . }}
@@ -44,22 +94,43 @@
   </section>
   {{ end }}
 
+  {{/* ── 品鉴鉴别 ── */}}
   {{ with .Params.identification }}
-  <section class="stone-section">
+  <section class="stone-section" id="identification">
     <h2>品鉴鉴别</h2>
     <ul>
       {{ range . }}
-      <li>{{ . | safeHTML }}</li>
+      <li>{{ . | markdownify }}</li>
       {{ end }}
     </ul>
   </section>
   {{ end }}
 
+  {{/* ── 品鉴维度权重（可选字段 grading） ── */}}
+  {{ with .Params.grading }}
+  <section class="stone-section" id="grading">
+    <h2>定价维度权重</h2>
+    <div class="grading-list">
+      {{ range . }}
+      {{ $pct := mul (.weight | default 3) 20 }}
+      <div class="grading-item">
+        <div class="grading-name">{{ .name }}</div>
+        <div class="grading-bar-wrap">
+          <div class="grading-bar"><div class="grading-fill" style="width:{{ $pct }}%"></div></div>
+          <div class="grading-desc">{{ .desc | markdownify }}</div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ── 市场参考价 ── */}}
   {{ $price := .Params.price_2025 }}
   {{ if not $price }}{{ $price = .Params.price_2024 }}{{ end }}
   {{ with $price }}
-  <section class="stone-section">
-    <h2>市场参考价 <span style="font-size:13px;color:var(--ink2);font-weight:300">2024–2025</span></h2>
+  <section class="stone-section" id="price">
+    <h2>市场参考价 <span class="text-tiny text-300">2024–2025</span></h2>
     <div class="price-block">
       <div class="range">
         {{ if .range_cny }}
@@ -71,35 +142,35 @@
         {{ with .source }} · 来源：{{ . }}{{ end }}
       </div>
     </div>
-    <p style="margin-top:12px;font-size:13px;color:var(--ink2);">
+    <p class="text-meta mt-12">
       ⚠️ 价格仅为市场参考；翡翠/和田玉/南红等品类无官方统一报价，购买请<b>看货议价 + 认准证书</b>。
     </p>
   </section>
   {{ end }}
 
   {{ with .Params.play_notes }}
-  <section class="stone-section">
+  <section class="stone-section" id="play">
     <h2>盘玩养护</h2>
     <p>{{ . }}</p>
   </section>
   {{ end }}
 
   {{ with .Params.culture }}
-  <section class="stone-section">
+  <section class="stone-section" id="culture">
     <h2>文化背景</h2>
     <p>{{ . }}</p>
   </section>
   {{ end }}
 
   {{ if .Content }}
-  <section class="stone-section">
+  <section class="stone-section" id="more">
     <h2>深入了解</h2>
     <div class="stone-body">{{ .Content }}</div>
   </section>
   {{ end }}
 
   {{ with .Params.related }}
-  <section class="stone-section">
+  <section class="stone-section" id="related">
     <h2>相似 / 易混石头</h2>
     <ul class="related-list">
       {{ range . }}
@@ -108,15 +179,56 @@
         {{ if $page }}
         <li><a href="{{ $page.RelPermalink }}">{{ $page.Params.name }}</a></li>
         {{ else }}
-        <li><a href="#" style="opacity:.5;pointer-events:none">{{ $slug }}（待补）</a></li>
+        <li><a href="#" class="link-disabled">{{ $slug }}（待补）</a></li>
         {{ end }}
       {{ end }}
     </ul>
   </section>
   {{ end }}
 
+  {{/* ── 同分类推荐（4 颗随机同 category 的 status:full 石头） ── */}}
+  {{ $relatedSlugs := .Params.related | default slice }}
+  {{ $sameCat := where (where site.RegularPages "Section" "stones") "Params.category" $cat }}
+  {{ $sameCat = where $sameCat "Params.status" "full" }}
+  {{ $candidates := slice }}
+  {{ range $sameCat }}
+    {{ $slug := path.Base .RelPermalink }}
+    {{ if and (ne .RelPermalink $.RelPermalink) (not (in $relatedSlugs $slug)) }}
+      {{ $candidates = $candidates | append . }}
+    {{ end }}
+  {{ end }}
+  {{ if $candidates }}
   <section class="stone-section">
-    <p style="font-size:12px;color:var(--ink2);opacity:.7;">
+    <h2>同类推荐 · {{ $catName }}</h2>
+    <ul class="related-list">
+      {{ range first 4 (shuffle $candidates) }}
+      <li><a href="{{ .RelPermalink }}">{{ .Params.name }}</a></li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{/* ── 评论区（Giscus / GitHub Discussions） ── */}}
+  {{ partial "giscus.html" . }}
+
+  {{/* ── 上下篇导航 ── */}}
+  <nav class="pager" aria-label="上下篇导航">
+    {{ with .PrevInSection }}
+    <a class="pager-prev" href="{{ .RelPermalink }}">
+      <div class="pager-dir">← 上一篇</div>
+      <div class="pager-title">{{ .Params.name | default .Title }}</div>
+    </a>
+    {{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}
+    <a class="pager-next" href="{{ .RelPermalink }}">
+      <div class="pager-dir">下一篇 →</div>
+      <div class="pager-title">{{ .Params.name | default .Title }}</div>
+    </a>
+    {{ else }}<span></span>{{ end }}
+  </nav>
+
+  <section class="stone-section">
+    <p class="text-tiny text-faded">
       最后更新：{{ .Params.updated | default (.Date.Format "2006-01-02") }} ·
       <a href="https://github.com/silvere/StonePu/edit/main/content/{{ .File.Path }}" target="_blank" rel="noopener">在 GitHub 上编辑</a>
     </p>

@@ -32,6 +32,9 @@ play_notes: "和田玉是最适合手盘的玉料之一。日久油润度提升�
 culture: 中国"五德玉"之首，《周礼》"六瑞"以玉为主；新疆和田玉自西汉张骞通西域起即为皇家贡品；玉文化是中华文化核心符号之一。
 images:
   - { src: hetian-jade-01.jpg, credit: raw-html, type: real }
+  - { src: hetian-jade-02.jpg, type: raw, label: '软玉（透闪石）原石标本' }
+  - { src: hetian-jade-03.jpg, type: quality, label: '和田玉籽料/羊脂白玉（喀什玉石市场）' }
+  - { src: hetian-jade-04.jpg, type: jewelry, label: '和田玉雕件首饰' }
 related: [jadeite, xiu-jade, dushan-jade, lantian-jade]
 updated: 2026-05-31
 status: full

@@ -6,6 +6,29 @@
   {{ $first := index . 0 }}
   {{ $img = printf "/images/stones/%s" $first.src }}
 {{ end }}
+
+{{/* ── 计算价格档位 chip ── */}}
+{{ $price := .Params.price_2025 }}
+{{ if not $price }}{{ $price = .Params.price_2024 }}{{ end }}
+{{ $tier := "" }}
+{{ $tierText := "" }}
+{{ with $price }}
+  {{ if .range_cny }}
+    {{ $max := index .range_cny 1 }}
+    {{ if lt $max 500 }}
+      {{ $tier = "t1" }}{{ $tierText = "亲民 < ¥500" }}
+    {{ else if lt $max 5000 }}
+      {{ $tier = "t2" }}{{ $tierText = "入门 ¥500-5K" }}
+    {{ else if lt $max 50000 }}
+      {{ $tier = "t3" }}{{ $tierText = "中高 ¥5K-5万" }}
+    {{ else }}
+      {{ $tier = "t4" }}{{ $tierText = "高端 ¥5万+" }}
+    {{ end }}
+  {{ else if .text }}
+    {{ $tier = "t0" }}{{ $tierText = "看货议价" }}
+  {{ end }}
+{{ end }}
+
 <a class="card" href="{{ .RelPermalink }}" data-cat="{{ $cat }}" data-name="{{ .Params.name }}" data-aliases="{{ delimit (.Params.aliases | default slice) " " }}" data-origin="{{ delimit (apply (.Params.origin | default slice) "index" "." "name") " " }}" data-sub="{{ .Params.subcategory | default "" }}" data-play="{{ .Params.play_score | default 0 }}">
   <div class="card-media">
     <img class="main-img" src="{{ $img }}" alt="{{ .Params.name }}" loading="lazy">
@@ -19,6 +42,7 @@
     <div class="meta">
       {{ with .Params.hardness }}<span class="chip hardness">硬度 {{ . }}</span>{{ end }}
       {{ with .Params.play_score }}<span class="chip play">盘玩 {{ partial "play-stars.html" . }}</span>{{ end }}
+      {{ if $tier }}<span class="chip price-tier {{ $tier }}">{{ $tierText }}</span>{{ end }}
     </div>
     <dl>
       {{ with .Params.origin }}
@@ -29,14 +53,12 @@
       <dt>外观特征</dt>
       <dd>{{ . | truncate 80 }}</dd>
       {{ end }}
-      {{ $price := .Params.price_2025 }}
-      {{ if not $price }}{{ $price = .Params.price_2024 }}{{ end }}
       {{ with $price }}
       <dt>市场参考价</dt>
       <dd class="price confidence-{{ .confidence | default "medium" }}">
         {{ if .range_cny }}
           ¥{{ index .range_cny 0 }} – ¥{{ index .range_cny 1 }} / {{ .per }}
-        {{ else if .text }}{{ .text }}{{ end }}
+        {{ else if .text }}{{ .text | truncate 60 }}{{ end }}
       </dd>
       {{ end }}
     </dl>

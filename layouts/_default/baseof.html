@@ -19,8 +19,16 @@
 {{ partial "footer.html" . }}
 
 <div class="lightbox" id="lightbox"><img id="lbimg" alt=""></div>
-{{ $js := resources.Get "js/filter.js" | resources.Minify | resources.Fingerprint }}
-<script src="{{ $js.RelPermalink }}" defer></script>
+
+{{ partial "search-modal.html" . }}
+{{ partial "back-to-top.html" . }}
+
+{{ $filter := resources.Get "js/filter.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $filter.RelPermalink }}" defer></script>
+{{ $search := resources.Get "js/search.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $search.RelPermalink }}" defer></script>
+{{ $giscus := resources.Get "js/giscus-loader.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $giscus.RelPermalink }}" defer></script>
 {{ block "scripts" . }}{{ end }}
 </body>
 </html>

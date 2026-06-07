@@ -2,9 +2,11 @@
 {{ $stones := where site.RegularPages "Section" "stones" }}
 <article class="stone-detail">
   <h1 class="stone-title">{{ .Title }}</h1>
-  <p style="color:var(--ink2);font-size:15px;margin-bottom:30px">
+  <p class="section-intro">
     按硬度区间快速定位品种，是矿物学/宝石学最经典的一级鉴别抓手。
   </p>
+
+  <input id="identify-search" class="local-search" type="search" placeholder="搜索石头名称：如 翡翠 / 钻石 / 红宝石…" autocomplete="off">
 
   {{ $buckets := slice
     (dict "label" "硬度 9-10（极硬）" "min" 9.0 "max" 10.1)
@@ -25,18 +27,23 @@
         {{ $first := index (split $hstr "-") 0 }}
         {{ $first = index (split $first "–") 0 }}
         {{ $first = index (split $first "~") 0 }}
-        {{ $hf := float ($first | strings.TrimSpace) }}
-        {{ if and (ge $hf $min) (le $hf $max) }}
-          {{ $matched = $matched | append . }}
+        {{ $first = index (split $first "（") 0 }}
+        {{ $first = index (split $first "(") 0 }}
+        {{ $first = $first | strings.TrimSpace }}
+        {{ if findRE "^[0-9]+(\\.[0-9]+)?$" $first }}
+          {{ $hf := float $first }}
+          {{ if and (ge $hf $min) (le $hf $max) }}
+            {{ $matched = $matched | append . }}
+          {{ end }}
         {{ end }}
       {{ end }}
     {{ end }}
     {{ if $matched }}
     <section class="stone-section">
-      <h2>{{ .label }} <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $matched }} 种</span></h2>
+      <h2>{{ .label }} <span class="h2-count">{{ len $matched }} 种</span></h2>
       <ul class="related-list">
         {{ range $matched }}
-        <li><a href="{{ .RelPermalink }}">{{ .Params.name }} <span style="font-size:11px;color:var(--gold)">{{ .Params.hardness }}</span></a></li>
+        <li><a href="{{ .RelPermalink }}">{{ .Params.name }} <span class="h2-count-tiny">{{ .Params.hardness }}</span></a></li>
         {{ end }}
       </ul>
     </section>
@@ -69,4 +76,25 @@
     </ul>
   </section>
 </article>
+<script>
+(function () {
+  const input = document.getElementById('identify-search');
+  if (!input) return;
+  // 只对硬度分组 section（即含 .related-list 的）做过滤，跳过对照表 / 证书等
+  const filterSections = [...document.querySelectorAll('.stone-section')].filter(s => s.querySelector('.related-list'));
+  const items = filterSections.flatMap(s => [...s.querySelectorAll('.related-list > li')]);
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    items.forEach(li => {
+      const ok = !q || li.textContent.toLowerCase().includes(q);
+      li.style.display = ok ? '' : 'none';
+    });
+    filterSections.forEach(sec => {
+      const lis = [...sec.querySelectorAll('.related-list > li')];
+      const anyVisible = lis.some(li => li.style.display !== 'none');
+      sec.style.display = q && !anyVisible ? 'none' : '';
+    });
+  });
+})();
+</script>
 {{ end }}

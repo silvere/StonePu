@@ -1,4 +1,4 @@
-baseURL = "https://stonepu.pages.dev/"
+baseURL = "https://silvere.github.io/StonePu/"
 languageCode = "zh-cn"
 defaultContentLanguage = "zh-cn"
 title = "石谱 · 手玩石头知识库"
@@ -13,6 +13,28 @@ enableGitInfo = true
   subtitle = "STONE · ATLAS · 手玩石头知识库"
   seal = "石谱"
   defaultCover = "/images/stones/_default.svg"
+
+# ────────────────────────────────────────────────────────────
+# Giscus 评论配置（GitHub Discussions 作后端，零运维论坛）
+# 启用步骤：
+# 1. GitHub 仓库 Settings → Features → 勾选 Discussions
+# 2. 新建 category "Stone Comments"（type: Announcement 推荐）
+# 3. 访问 https://giscus.app 用配置工具拿 repoId 和 categoryId
+# 4. 把下面两个空字段填上，把 enabled 改为 true
+# 5. 推送，所有详情页底部自动出现评论区，支持截图粘贴上传
+# ────────────────────────────────────────────────────────────
+[params.giscus]
+  enabled = true
+  repo = "silvere/StonePu"
+  repoId = "R_kgDOSs5Vdg"
+  category = "Announcements"
+  categoryId = "DIC_kwDOSs5Vds4C-qcm"
+  mapping = "pathname"
+  reactionsEnabled = "1"
+  emitMetadata = "0"
+  inputPosition = "bottom"
+  theme = "light"
+  lang = "zh-CN"
 
 [params.categories]
   gem = { name = "宝石玉石", color = "a", target = 55 }
@@ -34,9 +56,15 @@ enableGitInfo = true
   endLevel = 4
 
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "JSON"]
   section = ["HTML", "RSS"]
   page = ["HTML"]
+
+[outputFormats.JSON]
+  mediaType = "application/json"
+  baseName = "index"
+  isPlainText = true
+  notAlternative = true
 
 [taxonomies]
   category = "categories"
@@ -49,6 +77,11 @@ enableGitInfo = true
   weight = 10
 
 [[menu.main]]
+  name = "新手入门"
+  url = "/beginner-guide/"
+  weight = 15
+
+[[menu.main]]
   name = "全部石头"
   url = "/stones/"
   weight = 20
@@ -59,14 +92,29 @@ enableGitInfo = true
   weight = 30
 
 [[menu.main]]
+  name = "行情快讯"
+  url = "/market-news/"
+  weight = 35
+
+[[menu.main]]
   name = "盘玩专栏"
   url = "/play-guide/"
   weight = 40
 
 [[menu.main]]
+  name = "博物馆藏品"
+  url = "/museum-gallery/"
+  weight = 45
+
+[[menu.main]]
   name = "品鉴速查"
   url = "/identify/"
   weight = 50
+
+[[menu.main]]
+  name = "打假识假"
+  url = "/authentication-hub/"
+  weight = 55
 
 [[menu.main]]
   name = "术语表"

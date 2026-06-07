@@ -1,0 +1,75 @@
+{{- /* 全站搜索索引：石头 + 专题文章 + 术语条目 + 产地 */ -}}
+{{- $items := slice -}}
+
+{{- /* 1. 所有石头 */ -}}
+{{- range where site.RegularPages "Section" "stones" -}}
+  {{- $aliases := "" -}}
+  {{- with .Params.aliases -}}{{- $aliases = delimit . " " -}}{{- end -}}
+  {{- $origin := "" -}}
+  {{- with .Params.origin -}}{{- $origin = delimit (apply . "index" "." "name") " " -}}{{- end -}}
+  {{- $cat := .Params.category | default "" -}}
+  {{- $catName := "" -}}
+  {{- with index hugo.Data.categories $cat -}}{{- $catName = .name -}}{{- end -}}
+  {{- $summary := .Params.appearance | default "" -}}
+  {{- $item := dict
+      "title" .Params.name
+      "kind" "石头"
+      "category" $catName
+      "subcategory" (.Params.subcategory | default "")
+      "url" .RelPermalink
+      "aliases" $aliases
+      "origin" $origin
+      "summary" ($summary | truncate 120)
+      "hardness" (printf "%v" (.Params.hardness | default ""))
+  -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+
+{{- /* 2. 专题文章（market-news, museum-gallery, authentication-hub） */ -}}
+{{- range where site.RegularPages "Section" "market-news" -}}
+  {{- $item := dict
+      "title" .Title
+      "kind" "行情快讯"
+      "url" .RelPermalink
+      "summary" ((.Params.summary | default (.Summary | plainify)) | truncate 120)
+  -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+{{- range where site.RegularPages "Section" "museum-gallery" -}}
+  {{- $item := dict
+      "title" .Title
+      "kind" "博物馆藏品"
+      "category" (.Params.institution | default "")
+      "url" .RelPermalink
+      "summary" ((.Params.summary | default (.Summary | plainify)) | truncate 120)
+  -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+{{- range where site.RegularPages "Section" "authentication-hub" -}}
+  {{- $item := dict
+      "title" .Title
+      "kind" "打假识假"
+      "category" (.Params.target_stone | default "")
+      "url" .RelPermalink
+      "summary" ((.Params.summary | default (.Summary | plainify)) | truncate 120)
+  -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+
+{{- /* 3. 专题列表页（盘玩/品鉴/产地/术语/新手入门） */ -}}
+{{- $sectionPages := slice
+    (dict "url" "/play-guide/" "title" "盘玩专栏" "kind" "专题" "summary" "按盘玩适配度排序的入门指南、养护心得与品种推荐")
+    (dict "url" "/identify/" "title" "品鉴速查" "kind" "专题" "summary" "按硬度区间快速定位品种、常见易混对照表、国内权威鉴定机构")
+    (dict "url" "/origins/" "title" "产地地图" "kind" "专题" "summary" "按产地聚合查看所有石头品种，中国 12 大产区 + 海外宝石之乡")
+    (dict "url" "/glossary/" "title" "术语表" "kind" "专题" "summary" "玉石珠宝矿物领域常见专业术语解释")
+    (dict "url" "/beginner-guide/" "title" "新手入门指南" "kind" "专题" "summary" "从 0 到 1 · 预算分级 · 渠道评测 · 避坑指南")
+    (dict "url" "/market-news/" "title" "行情快讯" "kind" "专题" "summary" "季度宝玉石市场动向、价格指数、拍卖纪录、风险预警")
+    (dict "url" "/museum-gallery/" "title" "博物馆藏品" "kind" "专题" "summary" "故宫 / 台北故宫 / 苏富比顶级藏品赏析与拍卖纪录")
+    (dict "url" "/authentication-hub/" "title" "打假识假" "kind" "专题" "summary" "高风险品类深度鉴别指南、翡翠 ABC 货、琥珀合成、南红染色")
+-}}
+{{- range $sectionPages -}}
+  {{- $items = $items | append . -}}
+{{- end -}}
+
+{{- /* 输出 JSON */ -}}
+{{- dict "items" $items "count" (len $items) "generated" (now.Format "2006-01-02") | jsonify -}}

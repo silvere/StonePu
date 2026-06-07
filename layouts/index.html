@@ -1,5 +1,95 @@
 {{ define "main" }}
-<section class="controls">
+
+{{/* ── Hero CTA 按钮（紧跟 site-header 之后）── */}}
+<div class="home-hero-cta">
+  <a href="/stones/" class="primary">浏览全部石头</a>
+  <a href="/beginner-guide/" class="secondary">新手入门指南</a>
+</div>
+
+{{/* ── 精选标杆石头（手工挑选 6 颗 status:full 的明星石）── */}}
+{{ $stones := where site.RegularPages "Section" "stones" }}
+{{ $featuredSlugs := slice "diamond" "fei-cui" "hetian-jade" "nan-hong-ma-nao" "lv-song-shi" "zhen-zhu" }}
+{{ $featured := slice }}
+{{ range $featuredSlugs }}
+  {{ $slug := . }}
+  {{ range $stones }}
+    {{ if eq .File.BaseFileName $slug }}{{ $featured = $featured | append . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ if $featured }}
+<section class="featured">
+  <div class="featured-head">
+    <h2>本期精选 · 标杆品种</h2>
+    <a href="/stones/" class="more">查看全部 →</a>
+  </div>
+  <div class="featured-grid">
+    {{ range $featured }}
+    {{ $img := "/images/stones/_default.svg" }}
+    {{ with .Params.images }}{{ $img = printf "/images/stones/%s" (index . 0).src }}{{ end }}
+    <a class="featured-item" href="{{ .RelPermalink }}">
+      <img src="{{ $img }}" alt="{{ .Params.name }}" loading="lazy">
+      <div class="featured-name">
+        {{ .Params.name }}
+        <span class="featured-sub">{{ .Params.subcategory | default ((index hugo.Data.categories .Params.category).name | default "") }}</span>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{/* ── 六大类宫格 ── */}}
+<section class="cat-grid-wrap">
+  <h2>六大类 · 探索入口</h2>
+  <div class="cat-grid">
+    {{ $catIcons := dict "gem" "玉" "quartz" "晶" "ornamental" "赏" "mineral" "矿" "fossil" "化" "special" "印" }}
+    {{ $catOrder := slice "gem" "quartz" "ornamental" "mineral" "fossil" "special" }}
+    {{ range $catOrder }}
+      {{ $key := . }}
+      {{ $catInfo := index hugo.Data.categories $key }}
+      {{ $catStones := where $stones "Params.category" $key }}
+      {{ $full := where $catStones "Params.status" "full" }}
+      {{ $total := len $catStones }}
+      {{ $fullCount := len $full }}
+      {{ $target := $catInfo.target | default 30 }}
+      {{ $pct := 0 }}
+      {{ if gt $target 0 }}{{ $pct = mul (div (float $fullCount) (float $target)) 100 }}{{ end }}
+      {{ if gt $pct 100 }}{{ $pct = 100 }}{{ end }}
+      <a class="cat-card" data-cat="{{ $key }}" href="/stones/?cat={{ $key }}">
+        <div class="cat-card-icon">{{ index $catIcons $key }}</div>
+        <div class="cat-card-body">
+          <span class="cat-card-name">{{ $catInfo.name }}</span>
+          <div class="cat-card-meta">收录 <b>{{ $total }}</b> 种 · 精修 <b>{{ $fullCount }}</b> 种 · 目标 {{ $target }}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:{{ printf "%.0f" $pct }}%"></div></div>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+</section>
+
+{{/* ── 最近更新时间线 ── */}}
+{{ $recent := first 8 ($stones.ByDate.Reverse) }}
+{{ if $recent }}
+<section class="timeline-wrap">
+  <h2>最近更新</h2>
+  <div class="timeline">
+    {{ range $recent }}
+    {{ $cat := .Params.category | default "gem" }}
+    {{ $catName := (index hugo.Data.categories $cat).name | default $cat }}
+    <div class="timeline-item">
+      <time>{{ (.Params.updated | default .Date) | dateFormat "2006-01-02" }}</time>
+      <div>
+        <a href="{{ .RelPermalink }}">{{ .Params.name }}</a>
+        <span class="ti-cat">· {{ $catName }}{{ with .Params.subcategory }} / {{ . }}{{ end }}</span>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{/* ── 全部石头搜索 + 筛选 + 网格 ── */}}
+<section class="controls controls-spaced">
   <input id="search" class="search" type="search" placeholder="搜索：石头名 / 别称 / 产地 / 子类…" autocomplete="off">
   <div id="filters" class="filters">
     <button class="filt active" data-f="all">全部</button>
@@ -11,9 +101,10 @@
 </section>
 <div id="countbar" class="count-bar"></div>
 <section id="grid" class="grid">
-  {{ range (where site.RegularPages "Section" "stones") }}
+  {{ range $stones }}
     {{ partial "stone-card.html" . }}
   {{ end }}
   <div id="empty" class="empty" style="display:none">— 暂无匹配品种 —</div>
 </section>
+
 {{ end }}

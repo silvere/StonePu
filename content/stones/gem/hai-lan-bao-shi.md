@@ -1,23 +1,72 @@
 ---
 name: 海蓝宝石
 slug: hai-lan-bao-shi
-aliases: [Aquamarine]
+aliases: [Aquamarine, 水蓝宝]
 category: gem
-status: stub
-updated: 2026-05-31
+subcategory: 绿柱石族
+composition: '绿柱石（Be₃Al₂Si₆O₁₈），含 Fe²⁺/Fe³⁺ 显蓝色'
+crystal_system: 六方晶系
+hardness: 7.5–8
+density: 2.65–2.80
+refractive_index: 1.567–1.590
+origin:
+  - { name: 巴西（米纳斯吉拉斯州）, note: '全球最大出产国，Santa Maria 矿坑出产最佳深蓝品' }
+  - { name: 巴基斯坦（卡拉科鲁姆）, note: '深蓝色优质产地，常见针状内含物' }
+  - { name: 马达加斯加, note: '颗粒大，颜色略偏绿蓝，性价比高' }
+  - { name: 赞比亚/莫桑比克, note: '非洲新兴产地，深蓝品质佳' }
+  - { name: 中国（四川/新疆）, note: '国内产地，颜色偏浅绿蓝，产量有限' }
+appearance: '天蓝至深海蓝，最佳颜色为中深蓝（不带绿调）；玻璃光泽，透明度高；常见针状内含物（"雨丝"）。'
+identification:
+  - '**双色性**：二色镜下可见蓝/无色二色性，转动宝石颜色有轻微变化'
+  - '**针状内含物**：天然海蓝宝石常含平行排列的"雨丝"状针状包体，是天然标志（但不影响价值）'
+  - '**RI 范围**：1.567–1.590，折射仪读数位于典型绿柱石范围，低于蓝宝石（1.762–1.770）'
+  - '**无天然蓝色托帕石**：市售"蓝托帕石"几乎全为辐照处理品，而海蓝宝石可为天然蓝色'
+  - '**与蓝色锆石区分**：锆石密度（4.6–4.7）远高于海蓝宝石（2.65–2.80），手感明显更重'
+grading:
+  - name: 颜色
+    weight: 5
+    desc: '深蓝（Santa Maria 蓝/Espirito Santo 蓝）为最稀缺，溢价 3–10 倍；中蓝次之；浅蓝及蓝绿（带绿调）价格较低'
+  - name: 净度
+    weight: 4
+    desc: '海蓝宝石属 Type I 宝石（天然净度高），以肉眼无瑕为标准；针状包体常见，少量接受；裂隙影响耐久性应回避'
+  - name: 克拉重量
+    weight: 3
+    desc: '可出产大颗粒（数十克拉仍常见），但 10 克拉以上优质深蓝品稀缺溢价明显'
+  - name: 切工
+    weight: 2
+    desc: '经典刻面切割（祖母绿型、椭圆型）能最大化颜色表现；弧面（猫眼效应品）另计'
+price_2025:
+  range_cny: [300, 100000]
+  per: 克拉
+  confidence: medium
+  source: 国内珠宝商报价 + GIA 参考
+play_score: 1
+play_notes: '以镶嵌为主，硬度 7.5–8 适合日常佩戴。避免与钻石等硬质宝石碰撞。温和肥皂水清洗即可，超声波通常安全但有裂隙品应避免。'
+culture: '3 月生辰石，象征勇气与健康。"Aquamarine"拉丁语意为"海水"，古罗马水手随身携带以求海上平安。中世纪认为海蓝宝石是美人鱼宝藏，能治疗眼疾。巴西曾出产世界最大宝石级海蓝宝晶体——1910 年发现的"玛塔宝石"重达 110 千克。'
 images:
-  - { src: hai-lan-bao-shi-01.jpg, credit: raw-html, type: real }
+  - { src: hai-lan-bao-shi-01.jpg, type: main, label: "海蓝宝石刻面裸石（主图）", credit: raw-html }
+  - { src: hai-lan-bao-shi-02.jpg, type: raw, label: '海蓝宝原石与白云母共生' }
+  - { src: hai-lan-bao-shi-03.jpg, type: quality, label: 'Dom Pedro 海蓝宝（全球最大切磨海蓝宝）' }
+  - { src: hai-lan-bao-shi-04.jpg, type: jewelry, label: '海蓝宝/铂金/钻石胸针吊坠' }
+related: []
+updated: 2026-05-31
+status: full
 ---
 
-> 此石头资料正在整理中。如有补充欢迎 [GitHub PR](https://github.com/silvere/StonePu/pulls)。
+## Santa Maria 蓝：顶级颜色的标准
 
+"Santa Maria 蓝"原指巴西圣玛利亚·德伊塔比拉矿坑（Santa Maria de Itabira）出产的深饱和蓝色海蓝宝石，现已成为深蓝色海蓝宝石的颜色等级专称。特征：中深蓝，无明显绿调，饱和度高，在弱光下仍保持蓝色不退。
 
-<!-- raw-html-import -->
-## raw-HTML 卡片资料（自动导入）
+同级颜色也在非洲（莫桑比克）发现，部分商家称之为"Santa Maria Africana"。购买证书时，GIA 证书不会标注颜色商业名称，需凭肉眼或委托专业机构评级。
 
-- **产地** 巴西、四川、新疆
-- **外观** 天蓝至海水蓝，通透清澈
-- **品鉴** 与祖母绿同族（含铁致蓝）。颜色越浓蓝越好，净度高者佳。
-- **价格** 中高档，浓色大颗每克拉数百至千元。
-- **把玩** 可作珠串。3 月生辰石。
+## 海蓝宝石 vs 蓝色托帕石 vs 蓝色锆石
 
+三者均为透明蓝色宝石，是市场上的常见混淆组合：
+
+| 特征 | 海蓝宝石 | 蓝色托帕石 | 蓝色锆石 |
+|---|---|---|---|
+| 是否天然蓝 | 是（铁致色） | 几乎全为辐照处理 | 多数为热处理 |
+| 密度 | 2.65–2.80 | 3.49–3.57（更重） | 4.60–4.70（最重） |
+| 硬度 | 7.5–8 | 8 | 6.5–7.5 |
+| 双折射 | 弱（0.006） | 弱（0.008） | 强（0.059），有强火彩 |
+| 价格（1 ct 中蓝） | 中高档 | 低档（辐照品廉价） | 中低档 |

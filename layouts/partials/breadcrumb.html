@@ -1,0 +1,27 @@
+{{/* 面包屑导航：首页 / 分类 / 当前页 */}}
+{{ $cat := .Params.category | default "" }}
+{{ $catName := "" }}
+{{ if $cat }}
+  {{ with index hugo.Data.categories $cat }}{{ $catName = .name }}{{ end }}
+{{ end }}
+{{ $section := .Section }}
+{{ $sectionLabels := dict
+  "stones" "全部石头"
+  "market-news" "行情快讯"
+  "beginner-guide" "新手入门"
+  "museum-gallery" "博物馆藏品"
+  "authentication-hub" "打假识假"
+  "origins" "产地地图"
+}}
+{{ $sectionLabel := index $sectionLabels $section | default (humanize $section) }}
+<nav class="breadcrumb" aria-label="面包屑导航">
+  <a href="/">首页</a>
+  <span class="breadcrumb-sep">›</span>
+  <a href="/{{ $section }}/">{{ $sectionLabel }}</a>
+  {{ if $catName }}
+  <span class="breadcrumb-sep">›</span>
+  <a href="/{{ $section }}/?cat={{ $cat }}">{{ $catName }}</a>
+  {{ end }}
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-current">{{ .Params.name | default .Title }}</span>
+</nav>

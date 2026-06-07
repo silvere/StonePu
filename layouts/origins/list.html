@@ -66,9 +66,11 @@
 
 <article class="stone-detail">
   <h1 class="stone-title">{{ .Title }}</h1>
-  <p style="color:var(--ink2);font-size:15px;margin-bottom:30px">
+  <p class="section-intro">
     按产地聚合查看所有石头品种。中国 12 大石头产区 + 5 大海外宝石之乡。
   </p>
+
+  <input id="origins-search" class="local-search" type="search" placeholder="搜索产地：如 缅甸 / 新疆 / 凉山…" autocomplete="off">
 
   <section class="stone-section">
     <h2>🇨🇳 中国主要产地</h2>
@@ -76,8 +78,8 @@
 
   {{ range $region, $list := $regions }}
     {{ if and $list (not (or (eq $region "缅甸") (eq $region "巴西") (eq $region "斯里兰卡") (eq $region "非洲") (eq $region "其他海外"))) }}
-    <section class="stone-section">
-      <h2 style="border-left-color:var(--green)">{{ $region }} <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $list }} 种</span></h2>
+    <section class="stone-section" data-region="{{ $region }}">
+      <h2 class="h2-green">{{ $region }} <span class="h2-count">{{ len $list }} 种</span></h2>
       <ul class="related-list">
         {{ range $list }}
         <li><a href="{{ .RelPermalink }}">{{ .Params.name }}</a></li>
@@ -93,8 +95,8 @@
 
   {{ range $region, $list := $regions }}
     {{ if and $list (or (eq $region "缅甸") (eq $region "巴西") (eq $region "斯里兰卡") (eq $region "非洲")) }}
-    <section class="stone-section">
-      <h2 style="border-left-color:var(--seal)">{{ $region }} <span style="font-size:13px;color:var(--ink2);font-weight:300">{{ len $list }} 种</span></h2>
+    <section class="stone-section" data-region="{{ $region }}">
+      <h2 class="h2-seal">{{ $region }} <span class="h2-count">{{ len $list }} 种</span></h2>
       <ul class="related-list">
         {{ range $list }}
         <li><a href="{{ .RelPermalink }}">{{ .Params.name }}</a></li>
@@ -109,4 +111,32 @@
     <p>下一期会接入 Leaflet 真实地图，按产地 GPS 渲染石头分布点；每个产地点击进入产地详情页（采掘史、贫人点、文化典故、当前行情）。</p>
   </section>
 </article>
+<script>
+(function () {
+  const input = document.getElementById('origins-search');
+  if (!input) return;
+  const filterSections = [...document.querySelectorAll('.stone-section[data-region]')];
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    filterSections.forEach(sec => {
+      const region = (sec.dataset.region || '').toLowerCase();
+      const lis = [...sec.querySelectorAll('.related-list > li')];
+      let anyVisible = false;
+      lis.forEach(li => {
+        const hay = (li.textContent + ' ' + region).toLowerCase();
+        const ok = !q || hay.includes(q);
+        li.style.display = ok ? '' : 'none';
+        if (ok) anyVisible = true;
+      });
+      // 如果搜的是地区名，整组都显示
+      const regionHit = !q || region.includes(q);
+      if (regionHit) {
+        lis.forEach(li => li.style.display = '');
+        anyVisible = true;
+      }
+      sec.style.display = (!q || anyVisible) ? '' : 'none';
+    });
+  });
+})();
+</script>
 {{ end }}

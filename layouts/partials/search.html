@@ -1,0 +1,29 @@
+{{/* 全站搜索：触发按钮 + 弹层模态框（每个页面都引入） */}}
+<button id="search-trigger" class="search-trigger" aria-label="打开搜索">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+  </svg>
+  <span>搜索全站</span>
+  <kbd class="search-kbd">/</kbd>
+</button>
+
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="全站搜索" hidden>
+  <div class="search-modal-overlay"></div>
+  <div class="search-modal-box">
+    <div class="search-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input id="search-input" class="search-input" type="search" autocomplete="off" placeholder="搜索石头 / 别名 / 产地 / 术语 …">
+      <button id="search-close" class="search-close" aria-label="关闭">
+        <kbd>ESC</kbd>
+      </button>
+    </div>
+    <div id="search-results" class="search-results" aria-live="polite">
+      <div class="search-hint">
+        <p>试试搜索：<a href="#" data-query="和田玉">和田玉</a> · <a href="#" data-query="鸽血红">鸽血红</a> · <a href="#" data-query="种水">种水</a> · <a href="#" data-query="凉山">凉山</a> · <a href="#" data-query="灵璧石">灵璧石</a></p>
+        <p class="search-hint-meta">↑↓ 选择 · ↵ 跳转 · ESC 关闭</p>
+      </div>
+    </div>
+  </div>
+</div>
